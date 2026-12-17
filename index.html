@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn An Thịnh - D.Berlin</title>
+<meta name="description" content="Trang giới thiệu bản thân của Nguyễn An Thịnh (D.Berlin)">
+<style>
+:root{--bg:#05070e;--c1:#00f5d4;--c2:#00bbf9;--c3:#b5179e;--c4:#ff2a85;--tx:#f2f6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(181,23,158,.18),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,187,249,.15),transparent 60%)}
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:32px 16px 48px}
+header{text-align:center;margin-bottom:24px}
+header h1{font-size:clamp(1.9rem,7vw,3rem);color:var(--c1);text-shadow:0 0 12px var(--c1),0 0 30px var(--c2)}
+header p{font-size:1.25rem;color:var(--c4);text-shadow:0 0 10px var(--c4);font-weight:700;margin-top:4px}
+.card{background:rgba(10,14,32,.78);border:1px solid rgba(0,245,212,.45);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 0 18px rgba(0,187,249,.25),inset 0 0 18px rgba(181,23,158,.12);backdrop-filter:blur(4px)}
+.card h2{font-size:1.2rem;color:var(--c2);text-shadow:0 0 8px var(--c2);margin-bottom:12px}
+ul.info{list-style:none}
+ul.info li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:6px 10px}
+ul.info li:last-child{border-bottom:0}
+.k{color:var(--c1);font-weight:700;min-width:170px}
+a{color:var(--tx)}
+a.inline{color:var(--c1);text-decoration:none;border-bottom:1px dashed var(--c1)}
+.games{display:flex;flex-wrap:wrap;gap:10px}
+.tag{padding:10px 18px;border-radius:999px;border:1px solid var(--c4);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,42,133,.5)}
+.socials{display:flex;flex-wrap:wrap;gap:12px}
+.soc{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:700;color:#fff;border:1px solid var(--c2);background:rgba(0,187,249,.12);transition:transform .15s,box-shadow .15s}
+.soc:hover,.soc:focus{transform:translateY(-2px);box-shadow:0 0 18px var(--c2);outline:none}
+.soc.tt{border-color:var(--c4);background:rgba(255,42,133,.12)}
+.soc.tt:hover,.soc.tt:focus{box-shadow:0 0 18px var(--c4)}
+.soc svg{width:28px;height:28px;flex:none}
+#musicBtn{width:100%;min-height:52px;font-size:1.1rem;font-weight:700;color:#fff;cursor:pointer;border:1px solid var(--c3);border-radius:12px;background:linear-gradient(90deg,rgba(181,23,158,.5),rgba(255,42,133,.5));box-shadow:0 0 16px rgba(181,23,158,.6);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-family:inherit}
+#musicBtn .arr{transition:transform .25s}
+#musicBtn[aria-expanded="true"] .arr{transform:rotate(180deg)}
+#musicList{list-style:none;margin-top:12px;display:none}
+#musicList.open{display:block}
+#musicList li{margin-bottom:10px}
+#musicList a{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 16px;border-radius:12px;text-decoration:none;color:#fff;font-weight:600;border:1px solid rgba(0,245,212,.5);background:rgba(0,245,212,.08)}
+#musicList a:hover,#musicList a:focus{background:rgba(0,245,212,.2);box-shadow:0 0 14px var(--c1);outline:none}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c1);color:#05070e;display:grid;place-items:center;font-weight:800}
+.yt{margin-left:auto;flex:none;width:26px;height:26px}
+footer{text-align:center;color:#aab4d4;font-size:.9rem;margin-top:10px}
+@media(max-width:520px){.k{min-width:100%}.soc{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="veil"></div>
+<main>
+<header>
+  <h1>Nguyễn An Thịnh</h1>
+  <p>D.Berlin</p>
+</header>
+
+<section class="card">
+  <h2>Thông tin cá nhân</h2>
+  <ul class="info">
+    <li><span class="k">Họ và tên:</span><span>Nguyễn An Thịnh</span></li>
+    <li><span class="k">Biệt danh:</span><span>D.Berlin</span></li>
+    <li><span class="k">Số điện thoại:</span><a class="inline" href="tel:0981179845">0981179845</a></li>
+    <li><span class="k">Email:</span><a class="inline" href="mailto:anthinhn21@gmail.com">anthinhn21@gmail.com</a></li>
+    <li><span class="k">Sở thích:</span><span>Chơi game</span></li>
+    <li><span class="k">Môn thể thao yêu thích:</span><span>Volleyball</span></li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Tựa game yêu thích</h2>
+  <div class="games"><span class="tag">Free Fire</span><span class="tag">PUBG</span></div>
+</section>
+
+<section class="card">
+  <h2>Mạng xã hội</h2>
+  <div class="socials">
+    <a class="soc tt" href="https://www.tiktok.com/@anthinh2201?_r=1&amp;_t=ZS-9CIV2wQfOqa" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25f4ee" transform="translate(-1 -1)" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/><path fill="#fe2c55" transform="translate(1 1)" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/><path fill="#fff" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>
+      TikTok
+    </a>
+    <a class="soc" href="https://www.facebook.com/share/1ESExeAN4A/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path fill="#fff" d="M13.4 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.2 0-3.7 1.3-3.7 3.800v2.100H8v2.900h2.400V21z"/></svg>
+      Facebook
+    </a>
+  </div>
+</section>
+
+<section class="card">
+  <button id="musicBtn" type="button" aria-expanded="false" aria-controls="musicList">
+    <span>🎵 Nhạc yêu thích</span><span class="arr">▼</span>
+  </button>
+  <ul id="musicList">
+    <li><a href="https://youtu.be/e8Pe6ppHzyQ?si=eFRP2ua9lpSC1CK3" target="_blank" rel="noopener noreferrer"><span class="num">1</span>Bài nhạc 1<svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="4" fill="#f00"/><path fill="#fff" d="M10 9l5 3-5 3z"/></svg></a></li>
+    <li><a href="https://youtu.be/J7eYhM6wXPo?si=O5psqQG8DLO3Tm-5" target="_blank" rel="noopener noreferrer"><span class="num">2</span>Bài nhạc 2<svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="4" fill="#f00"/><path fill="#fff" d="M10 9l5 3-5 3z"/></svg></a></li>
+    <li><a href="https://youtu.be/CPJYGL0XkC4?si=KOUbp7r0MXfU-OJs" target="_blank" rel="noopener noreferrer"><span class="num">3</span>Bài nhạc 3<svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="4" fill="#f00"/><path fill="#fff" d="M10 9l5 3-5 3z"/></svg></a></li>
+    <li><a href="https://youtu.be/P5bzF31Xvg4?si=qQWdENPMqPd_oT84" target="_blank" rel="noopener noreferrer"><span class="num">4</span>Bài nhạc 4<svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="4" fill="#f00"/><path fill="#fff" d="M10 9l5 3-5 3z"/></svg></a></li>
+  </ul>
+</section>
+
+<footer>© Nguyễn An Thịnh - D.Berlin</footer>
+</main>
+
+<script>
+(function(){
+  var btn=document.getElementById('musicBtn'),list=document.getElementById('musicList');
+  btn.addEventListener('click',function(){
+    var open=list.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+
+  var cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+  var W,H,stars=[],nebs=[],shoot=null,t=0;
+  var cols=['#00f5d4','#00bbf9','#b5179e','#ff2a85'];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    var d=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*d;cv.height=H*d;
+    ctx.setTransform(d,0,0,d,0,0);
+    init();
+  }
+  function init(){
+    var n=Math.round(W*H/5500);
+    stars=[];nebs=[];
+    for(var i=0;i<n;i++){
+      stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,s:Math.random()*.15+.02,p:Math.random()*6.28,k:Math.random()*.03+.01,c:Math.random()<.2?cols[Math.floor(Math.random()*4)]:'#ffffff'});
+    }
+    for(var j=0;j<6;j++){
+      nebs.push({x:Math.random()*W,y:Math.random()*H,r:Math.max(W,H)*(.25+Math.random()*.25),c:cols[j%4],a:.10+Math.random()*.08,vx:(Math.random()-.5)*.08,vy:(Math.random()-.5)*.08});
+    }
+  }
+  function hex(c,a){
+    var r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);
+    return 'rgba('+r+','+g+','+b+','+a+')';
+  }
+  function draw(){
+    t+=1;
+    ctx.fillStyle='#05070e';ctx.fillRect(0,0,W,H);
+    // dải thiên hà
+    ctx.save();
+    ctx.translate(W/2,H/2);ctx.rotate(-0.5);
+    var g=ctx.createLinearGradient(0,-H*.18,0,H*.18);
+    g.addColorStop(0,'rgba(0,187,249,0)');
+    g.addColorStop(.5,'rgba(181,23,158,0.22)');
+    g.addColorStop(1,'rgba(0,245,212,0)');
+    ctx.fillStyle=g;ctx.fillRect(-W,-H*.18,W*2,H*.36);
+    ctx.restore();
+    // tinh vân
+    for(var i=0;i<nebs.length;i++){
+      var n=nebs[i];
+      n.x+=n.vx;n.y+=n.vy;
+      if(n.x<-n.r)n.x=W+n.r;if(n.x>W+n.r)n.x=-n.r;
+      if(n.y<-n.r)n.y=H+n.r;if(n.y>H+n.r)n.y=-n.r;
+      var rg=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r);
+      rg.addColorStop(0,hex(n.c,n.a));rg.addColorStop(1,hex(n.c,0));
+      ctx.fillStyle=rg;ctx.fillRect(n.x-n.r,n.y-n.r,n.r*2,n.r*2);
+    }
+    // sao
+    for(var j=0;j<stars.length;j++){
+      var s=stars[j];
+      s.y+=s.s;if(s.y>H)s.y=0;
+      var a=.5+.5*Math.sin(t*s.k+s.p);
+      ctx.globalAlpha=.25+.75*a;
+      ctx.fillStyle=s.c;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    // sao băng
+    if(!shoot&&Math.random()<.004){
+      shoot={x:Math.random()*W,y:Math.random()*H*.5,l:0};
+    }
+    if(shoot){
+      shoot.x+=9;shoot.y+=5;shoot.l+=1;
+      var sg=ctx.createLinearGradient(shoot.x,shoot.y,shoot.x-90,shoot.y-50);
+      sg.addColorStop(0,'rgba(0,245,212,.9)');sg.addColorStop(1,'rgba(0,245,212,0)');
+      ctx.strokeStyle=sg;ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(shoot.x,shoot.y);ctx.lineTo(shoot.x-90,shoot.y-50);ctx.stroke();
+      if(shoot.l>70)shoot=null;
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);
+  resize();
+  draw();
+})();
+</script>
+</body>
+</html>
